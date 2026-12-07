@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abolfazl Ghorbani — Creative Web Designer & Developer. Building meaningful digital experiences for businesses.">
+  <title>Abolfazl Ghorbani — Web Designer & Developer</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+    :root {
+      --bg: #fafaf8;
+      --text: #20201e;
+      --muted: #858580;
+      --line: #e9e9e4;
+      --accent: #6b705c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 48px, 900px);
+      margin: auto;
+    }
+
+    /* Navigation */
+
+    nav {
+      height: 85px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-right a:hover {
+      color: var(--text);
+    }
+
+    .availability {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #8a9b70;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px #8a9b7018;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 125px 0 115px;
+      animation: appear .8s ease both;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 8vw, 82px);
+      font-weight: 500;
+      letter-spacing: -5px;
+      line-height: 1.08;
+    }
+
+    h1 span {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-description {
+      max-width: 550px;
+      margin-top: 30px;
+      font-size: 15px;
+      line-height: 2;
+      color: #777771;
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 42px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px;
+      background: var(--text);
+      color: white;
+      border-radius: 3px;
+      font-size: 12px;
+      transition: .3s;
+    }
+
+    .button:hover {
+      background: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .button svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Sections */
+
+    section {
+      border-top: 1px solid var(--line);
+      padding: 75px 0;
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 35px;
+    }
+
+    .about-text {
+      max-width: 720px;
+      font-size: 19px;
+      line-height: 1.9;
+      color: #62625d;
+      letter-spacing: -.3px;
+    }
+
+    .about-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Skills */
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      border: 1px solid var(--line);
+      padding: 11px 17px;
+      border-radius: 3px;
+      font-size: 12px;
+      color: #5e5e58;
+      transition: .25s;
+    }
+
+    .skill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Projects */
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      background: white;
+      transition: .3s;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px #00000008;
+    }
+
+    .project-visual {
+      height: 190px;
+      display: grid;
+      place-items: center;
+      background: #efefea;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project:nth-child(2) .project-visual {
+      background: #eee9e1;
+    }
+
+    .project-number {
+      position: absolute;
+      top: 16px;
+      left: 17px;
+      font-size: 10px;
+      color: #85857c;
+    }
+
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-style: italic;
+      color: #34342e;
+      letter-spacing: -1px;
+    }
+
+    .project:nth-child(2) .project-title {
+      color: #796a59;
+    }
+
+    .project-info {
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .project-info h3 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .project-info p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .project-link {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition: .3s;
+    }
+
+    .project-link:hover {
+      background: var(--text);
+      color: white;
+    }
+
+    .project-link svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Interests */
+
+    .interests {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .interest {
+      background: #f0f0eb;
+      color: #62625b;
+      padding: 13px 20px;
+      font-size: 13px;
+      border-radius: 3px;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 35px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--text);
+    }
+
+    /* Animation */
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(100% - 36px, 900px);
+      }
+
+      nav {
+        height: 72px;
+      }
+
+      .nav-right {
+        gap: 13px;
+        font-size: 10px;
+      }
+
+      .availability {
+        display: none;
+      }
+
+      .hero {
+        padding: 95px 0 85px;
+      }
+
+      h1 {
+        letter-spacing: -3px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .about-text {
+        font-size: 16px;
+      }
+
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .project-visual {
+        height: 180px;
+      }
+
+      footer {
+        gap: 15px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Navigation -->
+    <nav>
+      <a href="#" class="logo">AG<span style="color:#858580">.</span></a>
+
+      <div class="nav-right">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="mailto:hello@yourdomain.com">Contact ↗</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="eyebrow">Web Designer & Developer · 21 Years Old</div>
+
+      <h1>
+        Abolfazl<br>
+        <span>Ghorbani.</span>
+      </h1>
+
+      <p class="hero-description">
+        I design and build digital experiences that help businesses
+        express their identity, connect with people, and stand out
+        in the digital world.
+      </p>
+
+      <div class="hero-bottom">
+        <a href="#projects" class="button">
+          Explore My Work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7">
+            <path d="M7 17L17 7M7 7h10v10"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-label">01 / A Little About Me</div>
+
+      <p class="about-text">
+        I'm a <strong>21-year-old web designer and developer</strong>
+        with a passion for creativity and technology.
+
+        My main focus is building thoughtful, modern websites
+        that help businesses establish a stronger and more
+        professional online presence.
+
+        I enjoy combining design, logic, and technology to turn
+        ideas into meaningful digital experiences.
+
+        I believe creativity is one of my greatest strengths,
+        and I always look for new ways to make my work different.
+      </p>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-label">02 / Tools & Technologies</div>
+
+      <div class="skills">
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">React</span>
+        <span class="skill">TypeScript</span>
+        <span class="skill">Flutter</span>
+        <span class="skill">PHP</span>
+        <span class="skill">Laravel</span>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-label">03 / Selected Projects</div>
+
+      <div class="projects">
+
+        <a class="project"
+           href="https://ghorbani01.github.io/barbershop"
+           target="_blank" rel="noopener noreferrer">
+
+          <div class="project-visual">
+            <span class="project-number">PROJECT — 01</span>
+            <div class="project-title">Barbershop.</div>
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>Barbershop Website</h3>
+              <p>Web Design · Development</p>
+            </div>
+
+            <div class="project-link">
+              <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7">
+                <path d="M7 17L17 7M7 7h10v10"/>
+              </svg>
+            </div>
+          </div>
+        </a>
+
+        <a class="project"
+           href="https://ghorbani01.github.io/beauti-salon"
+           target="_blank" rel="noopener noreferrer">
+
+          <div class="project-visual">
+            <span class="project-number">PROJECT — 02</span>
+            <div class="project-title">Beauty.</div>
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>Beauty Salon Website</h3>
+              <p>Web Design · Development</p>
+            </div>
+
+            <div class="project-link">
+              <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7">
+                <path d="M7 17L17 7M7 7h10v10"/>
+              </svg>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Interests -->
+    <section>
+      <div class="section-label">04 / Beyond Technology</div>
+
+      <p class="about-text" style="margin-bottom:25px">
+        Outside of web development, I'm fascinated by
+        the science behind how things work.
+      </p>
+
+      <div class="interests">
+        <span class="interest">Physics</span>
+        <span class="interest">Mathematics</span>
+        <span class="interest">Computational Thinking</span>
+        <span class="interest">Creative Problem Solving</span>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <span>© <span id="year"></span> Abolfazl Ghorbani.</span>
+      <a href="mailto:hello@yourdomain.com">Let's build something great ↗</a>
+    </footer>
+
+  </div>
+
+  <script>
+    // Automatically update copyright year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Smooth reveal for sections
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll("section").forEach(section => {
+      section.style.opacity = "0";
+      section.style.transform = "translateY(20px)";
+      section.style.transition = "opacity .7s ease, transform .7s ease";
+      observer.observe(section);
+    });
+  </script>
+
+</body>
+</html>
